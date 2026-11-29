@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-theme-source="system">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Amir Abdelhamid | Data Analyst &amp; BI Developer</title>
   <meta
     name="description"
@@ -18,499 +18,104 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://amirabdelhamid77.github.io/AmirAbdelhamidStats.github.io/" />
 
-  <!-- Inline Monochrome + Precision Cobalt Favicon -->
+  <!-- Inline SVG Favicon -->
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090B'/%3E%3Crect x='7' y='17' width='4' height='8' rx='1' fill='%23FAFAFA' opacity='0.55'/%3E%3Crect x='14' y='11' width='4' height='14' rx='1' fill='%23FAFAFA' opacity='0.85'/%3E%3Crect x='21' y='7' width='4' height='18' rx='1' fill='%233B82F6'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0F17'/%3E%3Crect x='7' y='17' width='4' height='8' rx='1' fill='%2338BDF8'/%3E%3Crect x='14' y='11' width='4' height='14' rx='1' fill='%23EAB308'/%3E%3Crect x='21' y='7' width='4' height='18' rx='1' fill='%23EAB308'/%3E%3C/svg%3E"
   />
 
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- Google Fonts: Source Sans 3 & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:wght@300;400;600;700&display=swap"
     rel="stylesheet"
   />
 
-  <!-- OS-Aware Anti-Flash Theme Initialization -->
+  <!-- Anti-flash theme initialization (defaults to light) -->
   <script>
     (function () {
       try {
         var saved = localStorage.getItem('theme');
-        if (saved === 'light' || saved === 'dark') {
-          document.documentElement.setAttribute('data-theme', saved);
-          document.documentElement.setAttribute('data-theme-source', 'manual');
-        } else {
-          var prefersDark =
-            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
-          document.documentElement.setAttribute('data-theme-source', 'system');
-        }
+        var theme = saved === 'light' || saved === 'dark' ? saved : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
       } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        document.documentElement.setAttribute('data-theme-source', 'system');
+        document.documentElement.setAttribute('data-theme', 'light');
       }
     })();
   </script>
 
-  <link rel="stylesheet" href="assets/css/main.css?v=8" />
+  <link rel="stylesheet" href="assets/css/main.css?v=9" />
 </head>
-<body>
+<body class="is-preload">
 
-  <!-- Mobile Top Identity Bar (< 960px) -->
-  <header class="mobile-topbar">
-    <a href="#overview" class="mobile-brand" data-stage-jump="overview">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 20h16"></path>
-          <path d="M7 20v-6"></path>
-          <path d="M12 20V9"></path>
-          <path d="M17 20V4" stroke="var(--accent)"></path>
+  <!-- Minimal Top-Right Utility Controls -->
+  <div class="utility-bar">
+    <button type="button" id="quick-cv-btn" class="utility-btn" data-cv-trigger>
+      Download CV
+    </button>
+    <button
+      type="button"
+      id="theme-toggle"
+      class="utility-icon-btn"
+      aria-label="Switch to dark mode"
+      aria-pressed="true"
+      title="Toggle dark / light theme"
+    >
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Dimension Wrapper -->
+  <div id="wrapper">
+
+    <!-- Centered Landing Header -->
+    <header id="header">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 25h22"></path>
+          <rect x="7" y="16" width="4" height="9" rx="0.8"></rect>
+          <rect x="14" y="10" width="4" height="15" rx="0.8"></rect>
+          <rect x="21" y="6" width="4" height="19" rx="0.8"></rect>
         </svg>
-      </span>
-      <span class="mobile-brand-text">
-        <strong>Amir Abdelhamid</strong>
-        <span>Data Analyst &amp; BI</span>
-      </span>
-    </a>
-    <div class="mobile-top-actions">
-      <button type="button" class="icon-btn" data-open-cmdk aria-label="Open command palette">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="m20 20-3.5-3.5"></path>
-        </svg>
-      </button>
-      <button type="button" class="icon-btn theme-toggle-btn" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false">
-        <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-        </svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-      </button>
-    </div>
-  </header>
-
-  <!-- Spatial Shell: Persistent Left Rail + Expansive Right Stage -->
-  <div class="spatial-shell">
-
-    <!-- Persistent Left Rail (Desktop) -->
-    <aside class="spatial-rail" aria-label="Identity and primary navigation">
-      <div class="rail-card">
-
-        <!-- Identity Header -->
-        <div class="rail-identity">
-          <div class="rail-identity-top">
-            <div class="brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 20h16"></path>
-                <path d="M7 20v-6"></path>
-                <path d="M12 20V9"></path>
-                <path d="M17 20V4" stroke="var(--accent)"></path>
-              </svg>
-            </div>
-            <span class="availability-pill">
-              <span class="status-dot" aria-hidden="true"></span>
-              Open to BI Roles
-            </span>
-          </div>
-          <h1 class="rail-name">Amir Abdelhamid</h1>
-          <p class="rail-role">Data Analyst &amp; BI Developer</p>
-          <p class="rail-location">6th of October, Egypt &middot; Remote / Hybrid</p>
-        </div>
-
-        <!-- Raycast-Style Command Palette Trigger -->
-        <button type="button" class="cmdk-pill" data-open-cmdk aria-label="Open quick command palette">
-          <span class="cmdk-pill-left">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="m20 20-3.5-3.5"></path>
-            </svg>
-            <span>Quick jump&hellip;</span>
-          </span>
-          <kbd class="kbd-hint" data-cmdk-kbd>Ctrl K</kbd>
-        </button>
-
-        <!-- Primary Stage Navigation -->
-        <nav class="stage-nav" aria-label="Primary sections">
-          <a href="#overview" class="stage-nav-item is-active" data-stage-nav="overview" aria-current="page">
-            <span class="stage-nav-left">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="8" height="8" rx="1.5"></rect>
-                <rect x="13" y="3" width="8" height="5" rx="1.5"></rect>
-                <rect x="13" y="10" width="8" height="11" rx="1.5"></rect>
-                <rect x="3" y="13" width="8" height="8" rx="1.5"></rect>
-              </svg>
-              <span>Overview</span>
-            </span>
-            <kbd class="kbd-hint">1</kbd>
-          </a>
-          <a href="#projects" class="stage-nav-item" data-stage-nav="projects">
-            <span class="stage-nav-left">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 3v18h18"></path>
-                <path d="m19 9-5 5-4-4-3 3"></path>
-              </svg>
-              <span>Projects</span>
-            </span>
-            <kbd class="kbd-hint">2</kbd>
-          </a>
-          <a href="#experience" class="stage-nav-item" data-stage-nav="experience">
-            <span class="stage-nav-left">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="7" width="18" height="13" rx="2"></rect>
-                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-              </svg>
-              <span>Experience</span>
-            </span>
-            <kbd class="kbd-hint">3</kbd>
-          </a>
-          <a href="#skills" class="stage-nav-item" data-stage-nav="skills">
-            <span class="stage-nav-left">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                <polyline points="2 12 12 17 22 12"></polyline>
-                <polyline points="2 17 12 22 22 17"></polyline>
-              </svg>
-              <span>Skills</span>
-            </span>
-            <kbd class="kbd-hint">4</kbd>
-          </a>
-          <a href="#cv" class="stage-nav-item" data-stage-nav="cv">
-            <span class="stage-nav-left">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="8" y1="13" x2="16" y2="13"></line>
-                <line x1="8" y1="17" x2="13" y2="17"></line>
-              </svg>
-              <span>Curriculum Vitae</span>
-            </span>
-            <kbd class="kbd-hint">5</kbd>
-          </a>
-          <a href="#contact" class="stage-nav-item" data-stage-nav="contact">
-            <span class="stage-nav-left">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-              <span>Contact</span>
-            </span>
-            <kbd class="kbd-hint">6</kbd>
-          </a>
-        </nav>
-
-        <!-- Provenance-Linked Impact Telemetry -->
-        <div class="rail-section-label">
-          <span>Verified Impact</span>
-          <span class="mono-dim">Click to trace</span>
-        </div>
-        <div class="telemetry-grid">
-          <button
-            type="button"
-            class="telemetry-tile"
-            data-provenance-stage="projects"
-            data-provenance-project="must-analytics"
-            data-provenance-msg="Provenance: MUST University Analytics Platform (155K+ student records)"
-          >
-            <strong class="telemetry-value">155K+</strong>
-            <span class="telemetry-label">Student Records</span>
-          </button>
-          <button
-            type="button"
-            class="telemetry-tile"
-            data-provenance-stage="experience"
-            data-provenance-target="exp-must"
-            data-provenance-msg="Provenance: 271 DAX measures (MUST) + 229+ DAX KPIs (Aramco)"
-          >
-            <strong class="telemetry-value">500+</strong>
-            <span class="telemetry-label">DAX Measures</span>
-          </button>
-          <button
-            type="button"
-            class="telemetry-tile"
-            data-provenance-stage="projects"
-            data-provenance-project="aramco-hse"
-            data-provenance-msg="Provenance: Aramco Unified HSE Reporting across 24 operational sites"
-          >
-            <strong class="telemetry-value">24</strong>
-            <span class="telemetry-label">Sites Unified</span>
-          </button>
-          <button
-            type="button"
-            class="telemetry-tile"
-            data-provenance-stage="experience"
-            data-provenance-target="exp-must"
-            data-provenance-msg="Provenance: PowerShell &amp; MS Graph API automation saving 8 hrs/week"
-          >
-            <strong class="telemetry-value">8 hrs/wk</strong>
-            <span class="telemetry-label">Saved via API</span>
-          </button>
-        </div>
-
-        <!-- Rail Utility Footer -->
-        <div class="rail-footer">
-          <button type="button" class="btn btn-primary btn-sm rail-cv-btn" data-cv-trigger>
-            Save CV
-          </button>
-          <div class="rail-icon-group">
-            <button
-              type="button"
-              class="icon-btn theme-toggle-btn"
-              data-theme-toggle
-              aria-label="Toggle color theme"
-              aria-pressed="false"
-              title="Toggle Dark / Light Theme"
-            >
-              <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4"></circle>
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-              </svg>
-              <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-              </svg>
-            </button>
-            <button
-              type="button"
-              class="icon-btn"
-              data-copy-email
-              aria-label="Copy email address"
-              title="Copy email address"
-            >
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-            </button>
-            <a
-              href="https://linkedin.com/in/amir-abdelhamid-55093a19a"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="icon-btn"
-              aria-label="LinkedIn Profile"
-              title="LinkedIn"
-            >
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                <rect x="2" y="9" width="4" height="12"></rect>
-                <circle cx="4" cy="4" r="2"></circle>
-              </svg>
-            </a>
-            <a
-              href="https://github.com/AmirAbdelhamid77"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="icon-btn"
-              aria-label="GitHub Profile"
-              title="GitHub"
-            >
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-              </svg>
-            </a>
-          </div>
-        </div>
-
       </div>
-    </aside>
 
-    <!-- Right Spatial Stage -->
-    <main id="stage-main" class="spatial-stage">
-
-      <!-- STAGE 1: BENTO OVERVIEW (Default Arrival View) -->
-      <section id="stage-overview" class="stage-panel is-active" data-stage="overview" aria-labelledby="overview-heading">
-        <div class="stage-header">
-          <div>
-            <p class="stage-eyebrow">Workspace / Overview</p>
-            <h2 id="overview-heading" class="stage-title">Decision-grade Power BI systems &amp; automated analytics</h2>
-          </div>
-          <div class="stage-header-actions">
-            <span class="stack-pill">Power BI &middot; DAX &middot; Star Schema &middot; SQL &middot; Fabric &middot; Python</span>
-            <button type="button" class="btn btn-primary btn-sm" data-stage-jump="projects">
-              Open Workbench &rarr;
-            </button>
-          </div>
+      <div class="content">
+        <div class="inner">
+          <h1>Amir Abdelhamid</h1>
+          <p class="tagline">Data Analyst &amp; BI Developer &middot; Power BI &middot; DAX &middot; SQL &middot; Python</p>
         </div>
+      </div>
 
-        <div class="overview-bento">
-          <!-- Card 1: Flagship Spotlight (7 cols) -->
-          <article class="bento-card bento-span-7 bento-spotlight">
-            <div class="bento-card-head">
-              <div>
-                <span class="mono-badge badge-accent">Flagship &middot; 2026 Competition</span>
-                <h3>Pebble &amp; Pine: The Next Key</h3>
-              </div>
-              <div class="bento-card-actions">
-                <button
-                  type="button"
-                  class="btn btn-ghost btn-xs"
-                  data-open-project="pebble-pine-next-key"
-                  data-open-mode="xray"
-                >
-                  X-Ray
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-secondary btn-xs"
-                  data-open-project="pebble-pine-next-key"
-                >
-                  Workbench &rarr;
-                </button>
-              </div>
-            </div>
-            <div class="bento-media-frame">
-              <video
-                class="bento-video"
-                src="images/pebble-pine-tour.mp4"
-                poster="images/pebble-pine-tour-poster.png"
-                autoplay
-                loop
-                muted
-                playsinline
-                preload="metadata"
-              ></video>
-            </div>
-            <p class="bento-summary">
-              Two-page decision-support report (<em>Diagnose &rarr; Decide</em>) isolating seasonal margin pressure across resort cohorts and testing capital scenarios with explicit provenance tags.
-            </p>
-          </article>
+      <nav aria-label="Primary sections">
+        <ul>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#cv">CV</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
 
-          <!-- Card 2: Interactive EGX 5-Ruler Mini Study (5 cols) -->
-          <article class="bento-card bento-span-5 bento-egx">
-            <div class="bento-card-head">
-              <div>
-                <span class="mono-badge">Interactive Study &middot; 2016&ndash;2025</span>
-                <h3>EGX Purchasing-Power Rulers</h3>
-              </div>
-              <button
-                type="button"
-                class="btn btn-secondary btn-xs"
-                data-open-project="egx-wealth-study"
-              >
-                Inspect &rarr;
-              </button>
-            </div>
-            <div id="overview-egx-widget" class="egx-mini-widget">
-              <!-- Populated by assets/js/main.js -->
-            </div>
-          </article>
+    <!-- Main Frosted-Glass Panels -->
+    <div id="main">
 
-          <!-- Card 3: Production Experience Snapshot (7 cols) -->
-          <article class="bento-card bento-span-7 bento-roles">
-            <div class="bento-card-head">
-              <div>
-                <span class="mono-badge">Production Impact</span>
-                <h3>Recent Engineering &amp; Consulting</h3>
-              </div>
-              <button type="button" class="btn btn-ghost btn-xs" data-stage-jump="experience">
-                Full Timeline &rarr;
-              </button>
-            </div>
-            <div class="mini-role-list">
-              <div class="mini-role-row">
-                <div class="mini-role-main">
-                  <strong>MUST University</strong>
-                  <span>BI Developer &amp; Data Automation Specialist</span>
-                </div>
-                <div class="mini-role-metrics">
-                  <span class="mono-chip">155K+ records</span>
-                  <span class="mono-chip">271 DAX</span>
-                  <span class="mono-chip">8 hrs/wk saved</span>
-                </div>
-              </div>
-              <div class="mini-role-row">
-                <div class="mini-role-main">
-                  <strong>Aramco &ndash; HSE Department</strong>
-                  <span>Data Analyst &ndash; HSE Analytics (Project-Based)</span>
-                </div>
-                <div class="mini-role-metrics">
-                  <span class="mono-chip">24 sites</span>
-                  <span class="mono-chip">229+ DAX KPIs</span>
-                  <span class="mono-chip">1-click drill</span>
-                </div>
-              </div>
-            </div>
-          </article>
+      <!-- Experience Panel -->
+      <article id="experience">
+        <h2 class="major">Experience</h2>
 
-          <!-- Card 4: Credentials & Dossier Actions (5 cols) -->
-          <article class="bento-card bento-span-5 bento-dossier">
-            <div class="bento-card-head">
-              <div>
-                <span class="mono-badge">Credentials &amp; Dossier</span>
-                <h3>Verified Foundations</h3>
-              </div>
-              <button type="button" class="btn btn-ghost btn-xs" data-stage-jump="cv">
-                Open CV &rarr;
-              </button>
-            </div>
-            <ul class="mini-cert-list">
-              <li>
-                <span>Microsoft Fabric Analytics Engineer (DP-600)</span>
-                <span class="status-pill status-progress">In Progress</span>
-              </li>
-              <li>
-                <span>Associate Data Analyst in SQL &ndash; DataCamp</span>
-                <span class="status-pill">2026</span>
-              </li>
-              <li>
-                <span>Microsoft Power BI Data Analyst (Coursera)</span>
-                <span class="status-pill">2025</span>
-              </li>
-            </ul>
-            <div class="bento-dossier-actions">
-              <button type="button" class="btn btn-secondary btn-xs" data-copy-ats>
-                Copy ATS Summary
-              </button>
-              <button type="button" class="btn btn-primary btn-xs" data-stage-jump="contact">
-                Get in Touch
-              </button>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- STAGE 2: PROJECT WORKBENCH -->
-      <section id="stage-projects" class="stage-panel" data-stage="projects" aria-labelledby="projects-heading" hidden>
-        <div class="stage-header">
-          <div>
-            <p class="stage-eyebrow">Workspace / Project Workbench</p>
-            <h2 id="projects-heading" class="stage-title">Production BI systems, X-Ray schemas &amp; case studies</h2>
-          </div>
-          <div class="stage-header-actions">
-            <span class="mono-dim">4 Projects &middot; Interactive</span>
-          </div>
-        </div>
-
-        <div id="workbench-tabs" class="workbench-tabs" role="tablist" aria-label="Select project">
-          <!-- Populated by assets/js/main.js -->
-        </div>
-
-        <div id="workbench-body" class="workbench-body" aria-live="polite">
-          <!-- Populated by assets/js/main.js -->
-        </div>
-      </section>
-
-      <!-- STAGE 3: EXPERIENCE -->
-      <section id="stage-experience" class="stage-panel" data-stage="experience" aria-labelledby="experience-heading" hidden>
-        <div class="stage-header">
-          <div>
-            <p class="stage-eyebrow">Workspace / Experience</p>
-            <h2 id="experience-heading" class="stage-title">Production BI &amp; analytics engagements</h2>
-          </div>
-          <div class="stage-header-actions">
-            <button type="button" class="btn btn-secondary btn-sm" data-stage-jump="projects">
-              Inspect Projects &rarr;
-            </button>
-          </div>
-        </div>
-
-        <div class="exp-stack">
-          <article id="exp-must" class="surface-card exp-card">
+        <div class="panel-stack">
+          <section class="exp-block">
             <div class="exp-head">
               <div>
-                <span class="mono-badge badge-accent">Current Role</span>
                 <h3>BI Developer and Data Automation Specialist</h3>
                 <p class="exp-org">MUST University &mdash; Misr University for Science and Technology</p>
               </div>
@@ -519,37 +124,27 @@
                 <span>6th of October, Egypt</span>
               </div>
             </div>
-            <div class="exp-kpis">
-              <div class="exp-kpi-chip"><strong>155K+</strong><span>Student Records</span></div>
-              <div class="exp-kpi-chip"><strong>271</strong><span>DAX Measures</span></div>
-              <div class="exp-kpi-chip"><strong>14</strong><span>Colleges Covered</span></div>
-              <div class="exp-kpi-chip"><strong>8 hrs/wk</strong><span>Manual Work Eliminated</span></div>
-            </div>
             <ul class="clean-list">
               <li>Collaborated with CTO, senior stakeholders, and the Steering Committee to translate business questions into analytical solutions and operational decision frameworks covering <strong>155K+ student records</strong>.</li>
               <li>Collected, cleaned, validated, and organized student data, supporting accurate reporting and dashboard creation for university leadership.</li>
               <li>Developed <strong>271 DAX measures</strong>, KPI calculations, and dashboard insights to support data-driven decision-making across <strong>14 colleges</strong> and multiple university departments.</li>
               <li>Automated reports via <strong>PowerShell and Microsoft Graph API</strong>, eliminating <strong>8 hours/week</strong> of manual work and delivering on-demand compliance data to managerial departments.</li>
             </ul>
-            <div class="exp-footer">
-              <div class="tag-row">
-                <span class="tag">Power BI</span>
-                <span class="tag">DAX</span>
-                <span class="tag">SQL Server</span>
-                <span class="tag">Python</span>
-                <span class="tag">PowerShell</span>
-                <span class="tag">MS Graph API</span>
-              </div>
-              <button type="button" class="btn btn-ghost btn-xs" data-open-project="must-analytics">
-                View MUST Platform &rarr;
-              </button>
+            <div class="tag-row">
+              <span class="tag">Power BI</span>
+              <span class="tag">DAX</span>
+              <span class="tag">SQL Server</span>
+              <span class="tag">Python</span>
+              <span class="tag">PowerShell</span>
+              <span class="tag">MS Graph API</span>
             </div>
-          </article>
+          </section>
 
-          <article id="exp-aramco" class="surface-card exp-card">
+          <hr class="panel-divider" />
+
+          <section class="exp-block">
             <div class="exp-head">
               <div>
-                <span class="mono-badge">Consulting Engagement</span>
                 <h3>Data Analyst &ndash; HSE Analytics (Project-Based)</h3>
                 <p class="exp-org">Aramco &ndash; HSE Department</p>
               </div>
@@ -558,53 +153,55 @@
                 <span>Saudi Arabia (Remote)</span>
               </div>
             </div>
-            <div class="exp-kpis">
-              <div class="exp-kpi-chip"><strong>24</strong><span>Operational Sites</span></div>
-              <div class="exp-kpi-chip"><strong>229+</strong><span>DAX KPI Measures</span></div>
-              <div class="exp-kpi-chip"><strong>1-Click</strong><span>Drill-Through Architecture</span></div>
-            </div>
             <ul class="clean-list">
               <li>Engaged as an independent BI consultant to design and deliver HSE reporting infrastructure for <strong>24 operational sites</strong>.</li>
               <li>Delivered a unified HSE Power BI dashboard across operational sites, serving site managers and safety leads.</li>
               <li>Built <strong>229+ DAX KPI measures</strong> (TRIR, LTIFR, DART) for HSE performance tracking.</li>
               <li>Designed drill-through reports reducing time-to-insight from multi-spreadsheet manual lookup to a single click, cutting reporting preparation time.</li>
             </ul>
-            <div class="exp-footer">
-              <div class="tag-row">
-                <span class="tag">Power BI</span>
-                <span class="tag">DAX</span>
-                <span class="tag">Star Schema</span>
-                <span class="tag">Excel</span>
-                <span class="tag">HSE Analytics</span>
-              </div>
-              <button type="button" class="btn btn-ghost btn-xs" data-open-project="aramco-hse">
-                View HSE Dashboard &rarr;
-              </button>
+            <div class="tag-row">
+              <span class="tag">Power BI</span>
+              <span class="tag">DAX</span>
+              <span class="tag">Star Schema</span>
+              <span class="tag">Excel</span>
+              <span class="tag">HSE Analytics</span>
             </div>
-          </article>
+          </section>
         </div>
-      </section>
 
-      <!-- STAGE 4: SKILLS -->
-      <section id="stage-skills" class="stage-panel" data-stage="skills" aria-labelledby="skills-heading" hidden>
-        <div class="stage-header">
-          <div>
-            <p class="stage-eyebrow">Workspace / Capabilities</p>
-            <h2 id="skills-heading" class="stage-title">End-to-end Business Intelligence stack</h2>
-          </div>
-          <div class="stage-header-actions">
-            <button type="button" class="btn btn-secondary btn-sm" data-stage-jump="cv">
-              View Dossier &rarr;
-            </button>
-          </div>
+        <div class="panel-nav-footer">
+          <a href="#projects" class="button primary">Explore Projects</a>
+          <a href="#cv" class="button">View Full CV</a>
         </div>
+      </article>
+
+      <!-- Projects Panel -->
+      <article id="projects">
+        <h2 class="major">Projects</h2>
+        <p class="panel-intro">
+          Production Power BI semantic models, competition data storytelling, multi-site KPI architectures, and interactive financial analytics.
+        </p>
+
+        <div id="projects-list" class="projects-list" aria-live="polite">
+          <!-- Rendered dynamically by assets/js/main.js -->
+        </div>
+
+        <div class="panel-nav-footer">
+          <a href="#experience" class="button">Experience</a>
+          <a href="#contact" class="button primary">Get in Touch</a>
+        </div>
+      </article>
+
+      <!-- Skills Panel -->
+      <article id="skills">
+        <h2 class="major">Skills</h2>
+        <p class="panel-intro">
+          End-to-end Business Intelligence capabilities spanning data engineering, semantic modeling, executive visualization, and workflow automation.
+        </p>
 
         <div class="skills-grid">
-          <section class="surface-card skill-box">
-            <div class="skill-box-head">
-              <span class="mono-badge badge-accent">01</span>
-              <h3>BI &amp; Data Modeling</h3>
-            </div>
+          <section class="skill-box">
+            <h3>BI &amp; Data Modeling</h3>
             <div class="tag-row">
               <span class="tag tag-accent">Power BI</span>
               <span class="tag tag-accent">DAX</span>
@@ -618,11 +215,8 @@
             </div>
           </section>
 
-          <section class="surface-card skill-box">
-            <div class="skill-box-head">
-              <span class="mono-badge badge-accent">02</span>
-              <h3>Databases &amp; Querying</h3>
-            </div>
+          <section class="skill-box">
+            <h3>Databases &amp; Querying</h3>
             <div class="tag-row">
               <span class="tag tag-accent">SQL</span>
               <span class="tag">SQL Server</span>
@@ -634,11 +228,8 @@
             </div>
           </section>
 
-          <section class="surface-card skill-box">
-            <div class="skill-box-head">
-              <span class="mono-badge badge-accent">03</span>
-              <h3>Automation &amp; Cloud</h3>
-            </div>
+          <section class="skill-box">
+            <h3>Automation &amp; Cloud</h3>
             <div class="tag-row">
               <span class="tag tag-accent">Microsoft Fabric</span>
               <span class="tag">PowerShell</span>
@@ -648,11 +239,8 @@
             </div>
           </section>
 
-          <section class="surface-card skill-box">
-            <div class="skill-box-head">
-              <span class="mono-badge badge-accent">04</span>
-              <h3>Scripting &amp; Business Analysis</h3>
-            </div>
+          <section class="skill-box">
+            <h3>Scripting &amp; Business Analysis</h3>
             <div class="tag-row">
               <span class="tag tag-accent">Python</span>
               <span class="tag">Pandas</span>
@@ -665,131 +253,113 @@
             </div>
           </section>
         </div>
-      </section>
 
-      <!-- STAGE 5: EXECUTIVE DOSSIER CV -->
-      <section id="stage-cv" class="stage-panel" data-stage="cv" aria-labelledby="cv-heading" hidden>
-        <div class="stage-header cv-toolbar">
+        <div class="panel-nav-footer">
+          <a href="#cv" class="button primary">View CV</a>
+          <a href="#projects" class="button">Projects</a>
+        </div>
+      </article>
+
+      <!-- Curriculum Vitae Panel -->
+      <article id="cv">
+        <h2 class="major">Curriculum Vitae</h2>
+
+        <div class="cv-top-bar">
           <div>
-            <p class="stage-eyebrow">Workspace / Executive Dossier</p>
-            <h2 id="cv-heading" class="stage-title">Curriculum Vitae</h2>
+            <h3 class="cv-name">Amir Abdelhamid Mohamed</h3>
+            <p class="cv-subtitle">Data Analyst | BI Developer</p>
+            <p class="cv-meta-line">6th of October City, Giza, Egypt &middot; +20 100 270 9694 &middot; amirabdelhamid227@gmail.com</p>
           </div>
-          <div class="stage-header-actions">
-            <button type="button" class="btn btn-secondary btn-sm" data-copy-ats>
-              Copy ATS Plain-Text Summary
-            </button>
-            <button type="button" class="btn btn-primary btn-sm" data-cv-trigger>
-              Save / Print CV (PDF)
-            </button>
-          </div>
+          <button type="button" class="button primary" data-cv-trigger>
+            Save / Print CV (PDF)
+          </button>
         </div>
 
-        <article class="dossier-sheet">
-          <header class="dossier-head">
-            <div>
-              <h3 class="dossier-name">Amir Abdelhamid Mohamed</h3>
-              <p class="dossier-subtitle">Data Analyst &amp; BI Developer</p>
-            </div>
-            <div class="dossier-contact">
-              <span>6th of October City, Giza, Egypt</span>
-              <span>+20 100 270 9694 &middot; amirabdelhamid227@gmail.com</span>
-            </div>
-          </header>
+        <hr class="panel-divider" />
 
-          <hr class="dossier-divider" />
+        <section class="cv-section">
+          <h4>Professional Summary</h4>
+          <p>
+            Data Analyst and BI Developer with hands-on experience in SQL, data cleaning and validation, dashboard development, and data modeling. Builds reports and KPI dashboards in Power BI and works with stakeholders to turn business questions into clear analysis. Also uses Python, BigQuery, and Excel for analysis, and has worked with star-schema models and ETL/ELT concepts.
+          </p>
+        </section>
 
-          <section class="dossier-section">
-            <h4>Professional Summary</h4>
-            <p>
-              Data Analyst and BI Developer with hands-on experience in SQL, data cleaning and validation, dashboard development, and data modeling. Builds reports and KPI dashboards in Power BI and works with stakeholders to turn business questions into clear analysis. Also uses Python, BigQuery, and Excel for analysis, and has worked with star-schema models and ETL/ELT concepts.
-            </p>
-          </section>
+        <section class="cv-section">
+          <h4>Experience Highlights</h4>
+          <ul class="clean-list">
+            <li><strong>MUST University</strong> &mdash; BI Developer &amp; Data Automation Specialist (Jan 2026 &ndash; Present): 155K+ student records, 271 DAX measures across 14 colleges, PowerShell &amp; MS Graph API automation saving 8 hrs/week.</li>
+            <li><strong>Aramco &ndash; HSE Department</strong> &mdash; Data Analyst, HSE Analytics (Sep 2025 &ndash; Dec 2025): Unified Power BI reporting across 24 operational sites with 229+ DAX KPIs (TRIR, LTIFR, DART) and 1-click drill-through.</li>
+          </ul>
+        </section>
 
-          <section class="dossier-section">
-            <h4>Experience Highlights</h4>
-            <ul class="clean-list">
-              <li><strong>MUST University</strong> &mdash; BI Developer &amp; Data Automation Specialist (Jan 2026 &ndash; Present): 155K+ student records, 271 DAX measures across 14 colleges, PowerShell &amp; MS Graph API automation saving 8 hrs/week.</li>
-              <li><strong>Aramco &ndash; HSE Department</strong> &mdash; Data Analyst, HSE Analytics (Sep 2025 &ndash; Dec 2025): Unified Power BI reporting across 24 operational sites with 229+ DAX KPIs (TRIR, LTIFR, DART) and 1-click drill-through.</li>
-            </ul>
-          </section>
-
-          <section class="dossier-section">
-            <h4>Certifications</h4>
-            <div class="cv-entries">
-              <div class="cv-entry">
-                <div class="cv-entry-head">
-                  <strong>Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)</strong>
-                  <span class="status-pill status-progress">In Progress</span>
-                </div>
-                <p>Focus areas: Microsoft Fabric, lakehouse and warehouse analytics, semantic models, and DAX.</p>
+        <section class="cv-section">
+          <h4>Certifications</h4>
+          <div class="cv-entries">
+            <div class="cv-entry">
+              <div class="cv-entry-head">
+                <strong>Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)</strong>
+                <span class="status-pill status-progress">In Progress</span>
               </div>
-              <div class="cv-entry">
-                <div class="cv-entry-head">
-                  <strong>Associate Data Analyst in SQL &ndash; DataCamp</strong>
-                  <span class="status-pill">Completed 2026</span>
-                </div>
-                <p>Career track covering SQL, joins, subqueries, window functions, data manipulation, statistics, EDA, and data-driven decision making.</p>
+              <p>Focus areas: Microsoft Fabric, lakehouse and warehouse analytics, semantic models, and DAX.</p>
+            </div>
+            <div class="cv-entry">
+              <div class="cv-entry-head">
+                <strong>Associate Data Analyst in SQL &ndash; DataCamp</strong>
+                <span class="status-pill">Completed 2026</span>
               </div>
-              <div class="cv-entry">
-                <div class="cv-entry-head">
-                  <strong>Microsoft Power BI Data Analyst Professional Certificate (Coursera)</strong>
-                  <span class="status-pill">Completed 2025</span>
-                </div>
-                <p>8-course Microsoft program: data preparation, star-schema modeling, DAX, visualization, and deploying Power BI assets, with a capstone project.</p>
+              <p>Career track covering SQL, joins, subqueries, window functions, data manipulation, statistics, EDA, and data-driven decision making.</p>
+            </div>
+            <div class="cv-entry">
+              <div class="cv-entry-head">
+                <strong>Microsoft Power BI Data Analyst Professional Certificate (Coursera)</strong>
+                <span class="status-pill">Completed 2025</span>
               </div>
+              <p>8-course Microsoft program: data preparation, star-schema modeling, DAX, visualization, and deploying Power BI assets, with a capstone project.</p>
             </div>
-          </section>
+          </div>
+        </section>
 
-          <section class="dossier-section cv-two-col">
-            <div>
-              <h4>Education</h4>
-              <p><strong>B.Sc. in Electronics and Communication Engineering</strong></p>
-              <p>Sohag University &ndash; Sohag, Egypt &middot; Graduated 2025</p>
-            </div>
-            <div>
-              <h4>Languages</h4>
-              <p>Arabic (Native)</p>
-              <p>English (Professional Working Proficiency)</p>
-            </div>
-          </section>
-        </article>
-      </section>
-
-      <!-- STAGE 6: CONTACT -->
-      <section id="stage-contact" class="stage-panel" data-stage="contact" aria-labelledby="contact-heading" hidden>
-        <div class="stage-header">
+        <section class="cv-section cv-two-col">
           <div>
-            <p class="stage-eyebrow">Workspace / Contact</p>
-            <h2 id="contact-heading" class="stage-title">Let&rsquo;s build decision-ready analytics</h2>
+            <h4>Education</h4>
+            <p><strong>B.Sc. in Electronics and Communication Engineering</strong></p>
+            <p>Sohag University &ndash; Sohag, Egypt &middot; Graduated 2025</p>
           </div>
-          <div class="stage-header-actions">
-            <span class="availability-pill">
-              <span class="status-dot" aria-hidden="true"></span>
-              Open to BI &amp; Analytics Roles
-            </span>
+          <div>
+            <h4>Languages</h4>
+            <p>Arabic (Native)</p>
+            <p>English (Professional Working Proficiency)</p>
           </div>
-        </div>
+        </section>
+      </article>
+
+      <!-- Contact Panel -->
+      <article id="contact">
+        <h2 class="major">Contact</h2>
+        <p class="panel-intro">
+          Open to BI Developer, Power BI Specialist, and Data Analyst opportunities or consulting engagements.
+        </p>
 
         <div class="contact-strip">
-          <div class="surface-card contact-item">
+          <div class="contact-item">
             <span class="contact-label">Email</span>
             <span class="contact-value">amirabdelhamid227@gmail.com</span>
             <div class="contact-btns">
-              <button type="button" id="copy-email-btn" class="btn btn-secondary btn-sm" data-copy-email>Copy Email</button>
-              <a href="mailto:amirabdelhamid227@gmail.com" class="btn btn-primary btn-sm">Send Mail</a>
+              <button type="button" id="copy-email-btn" class="button small">Copy Email</button>
+              <a href="mailto:amirabdelhamid227@gmail.com" class="button small">Send Mail</a>
             </div>
           </div>
-          <div class="surface-card contact-item">
+          <div class="contact-item">
             <span class="contact-label">Phone &amp; Profiles</span>
             <span class="contact-value">+20 100 270 9694</span>
             <div class="contact-btns">
-              <a href="https://linkedin.com/in/amir-abdelhamid-55093a19a" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">LinkedIn</a>
-              <a href="https://github.com/AmirAbdelhamid77" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub</a>
+              <a href="https://linkedin.com/in/amir-abdelhamid-55093a19a" target="_blank" rel="noopener noreferrer" class="button small">LinkedIn</a>
+              <a href="https://github.com/AmirAbdelhamid77" target="_blank" rel="noopener noreferrer" class="button small">GitHub</a>
             </div>
           </div>
         </div>
 
-        <form id="contact-form" class="surface-card contact-form" novalidate>
+        <form id="contact-form" class="contact-form" novalidate>
           <div class="fields">
             <div class="field half">
               <label for="contact-name">Name</label>
@@ -805,96 +375,28 @@
             </div>
           </div>
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Send Message</button>
-            <button type="reset" class="btn btn-ghost">Reset</button>
+            <button type="submit" class="button primary">Send Message</button>
+            <button type="reset" class="button">Reset</button>
             <span id="form-feedback" class="form-feedback" role="status" aria-live="polite"></span>
           </div>
         </form>
-      </section>
+      </article>
 
-    </main>
-  </div>
-
-  <!-- Mobile Floating Bottom Segmented Dock (< 960px) -->
-  <nav class="mobile-bottom-dock" aria-label="Mobile section navigation">
-    <a href="#overview" class="dock-item is-active" data-stage-nav="overview" aria-current="page">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3" y="3" width="8" height="8" rx="1.5"></rect>
-        <rect x="13" y="3" width="8" height="5" rx="1.5"></rect>
-        <rect x="13" y="10" width="8" height="11" rx="1.5"></rect>
-        <rect x="3" y="13" width="8" height="8" rx="1.5"></rect>
-      </svg>
-      <span>Home</span>
-    </a>
-    <a href="#projects" class="dock-item" data-stage-nav="projects">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M3 3v18h18"></path>
-        <path d="m19 9-5 5-4-4-3 3"></path>
-      </svg>
-      <span>Work</span>
-    </a>
-    <a href="#experience" class="dock-item" data-stage-nav="experience">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3" y="7" width="18" height="13" rx="2"></rect>
-        <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-      </svg>
-      <span>Exp</span>
-    </a>
-    <a href="#skills" class="dock-item" data-stage-nav="skills">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-        <polyline points="2 12 12 17 22 12"></polyline>
-      </svg>
-      <span>Skills</span>
-    </a>
-    <a href="#cv" class="dock-item" data-stage-nav="cv">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-        <polyline points="14 2 14 8 20 8"></polyline>
-      </svg>
-      <span>CV</span>
-    </a>
-    <a href="#contact" class="dock-item" data-stage-nav="contact">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-        <polyline points="22,6 12,13 2,6"></polyline>
-      </svg>
-      <span>Contact</span>
-    </a>
-  </nav>
-
-  <!-- Raycast-Style Command Palette (0ms Instant Open/Close) -->
-  <div id="cmdk-overlay" class="cmdk-overlay" hidden>
-    <div id="cmdk-dialog" class="cmdk-dialog" role="dialog" aria-modal="true" aria-label="Quick command palette">
-      <div class="cmdk-input-wrap">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="m20 20-3.5-3.5"></path>
-        </svg>
-        <input
-          type="text"
-          id="cmdk-input"
-          class="cmdk-input"
-          placeholder="Type a command, project, or X-Ray..."
-          autocomplete="off"
-          spellcheck="false"
-        />
-        <kbd class="kbd-hint">Esc</kbd>
-      </div>
-      <div id="cmdk-list" class="cmdk-list" role="listbox" aria-label="Commands">
-        <!-- Populated by assets/js/main.js -->
-      </div>
-      <div class="cmdk-footer">
-        <span><kbd>&uarr;&darr;</kbd> Navigate</span>
-        <span><kbd>&crarr;</kbd> Execute</span>
-        <span><kbd>1&ndash;6</kbd> Stages</span>
-      </div>
     </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+      <p class="copyright">&copy; 2026 Amir Abdelhamid Mohamed</p>
+    </footer>
+
   </div>
+
+  <!-- Atmospheric Depth Background -->
+  <div id="bg" aria-hidden="true"></div>
 
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="assets/js/main.js?v=8"></script>
+  <script src="assets/js/main.js?v=9"></script>
 </body>
 </html>
