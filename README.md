@@ -1,22 +1,31 @@
-# Amir Abdelhamid Mohamed — Data Analyst & Power BI Portfolio
+# Amir Abdelhamid Mohamed — Data Analyst & BI Developer Portfolio
 
-Static, zero-dependency HTML5/CSS3/JS portfolio built for GitHub Pages with Executive Dark & Light themes, interactive project case studies, and printable CV support.
+Static, zero-dependency HTML5/CSS3/JS portfolio built for GitHub Pages using a **Spatial Stage** architecture (Persistent Left Rail + Bento Overview + Tabbed Project Workbench) and a **Crisp Monochrome Studio** design system with OS-aware Dark/Light themes and Precision Cobalt accents.
 
-## Updating Power BI Project Previews
+## Key Capabilities
+- **Spatial Stage Navigation:** Instant URL-hash routing (`#overview`, `#projects`, `#experience`, `#skills`, `#cv`, `#contact`) with keyboard shortcuts `1`–`6` and a `0ms` Raycast-style `⌘K` / `Ctrl+K` Command Palette.
+- **Project Workbench & Architecture X-Ray:** In-place 4-project workbench featuring scrubbable MP4 walkthroughs, bespoke SVG Architecture X-Ray schematics, and a native EGX 5-Ruler interactive preview with optional live embed.
+- **Provenance-Linked Impact Metrics:** Clicking telemetry counters (`155K+`, `500+`, `24`, `8 hrs/wk`) traces directly to the proving project or experience card.
+- **Executive Dossier CV:** One-click `Copy ATS Plain-Text Summary` and dedicated `@media print` A4 PDF layout.
 
-All project cards and case studies are driven by the `PROJECTS` array in [`assets/js/main.js`](assets/js/main.js).
+## Updating Walkthrough Videos (`ffmpeg`)
 
-1. Place your Power BI dashboard screenshots in `images/` (for example, `images/must-dashboard.png`).
-2. In `assets/js/main.js`, update the corresponding project object:
-   - Set `image: 'images/must-dashboard.png'`
-   - Optionally update `badge: 'Power BI · Live Case Study'`
-   - Optionally add `liveUrl` (Power BI Publish-to-Web link) or `githubUrl`
+Project walkthroughs use lightweight H.264 `.mp4` loops and `-poster.png` frames in `images/` (keeping original `.gif` files untouched if desired):
 
-## Enabling Direct CV PDF Download
+```powershell
+$ffmpeg = (Get-Command ffmpeg).Source
+Get-ChildItem images\*.gif | ForEach-Object {
+  $base = [System.IO.Path]::GetFileNameWithoutExtension($_.Name)
+  & $ffmpeg -y -i $_.FullName -movflags +faststart -pix_fmt yuv420p -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -crf 23 -preset slow -an "images\$base.mp4"
+  & $ffmpeg -y -i $_.FullName -frames:v 1 "images\$base-poster.png"
+}
+```
 
-By default, the **Download CV** / **Save / Print CV (PDF)** buttons trigger the browser's print-to-PDF layout using `@media print` in [`assets/css/main.css`](assets/css/main.css).
+## Updating Projects & Enabling Direct CV PDF Download
 
-To serve a direct PDF file instead:
+All project cards, metrics, walkthroughs, and X-Ray captions are driven by the `PROJECTS` array in [`assets/js/main.js`](assets/js/main.js).
+
+By default, **Save CV** / **Save / Print CV (PDF)** triggers the browser's print-to-PDF layout via `@media print` in [`assets/css/main.css`](assets/css/main.css). To serve a direct PDF file instead:
 1. Copy your PDF to `assets/Amir_Abdelhamid_CV.pdf`.
 2. In [`assets/js/main.js`](assets/js/main.js), set:
    ```js
