@@ -1,259 +1,402 @@
-<!DOCTYPE HTML>
-<html>
-
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
 <head>
-	<title>Amir Abdelhamid | Data Analyst Portfolio</title>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-	<link rel="stylesheet" href="assets/css/main.css" />
-	<noscript>
-		<link rel="stylesheet" href="assets/css/noscript.css" />
-	</noscript>
-</head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amir Abdelhamid | Data Analyst &amp; BI Developer</title>
+  <meta
+    name="description"
+    content="Amir Abdelhamid Mohamed — Data Analyst &amp; BI Developer specializing in Power BI, DAX, Star-Schema Data Modeling, SQL, Python, and automated reporting."
+  />
 
+  <!-- Open Graph / LinkedIn Preview -->
+  <meta property="og:title" content="Amir Abdelhamid | Data Analyst &amp; BI Developer" />
+  <meta
+    property="og:description"
+    content="Data Analyst &amp; BI Developer building executive Power BI systems, 500+ DAX measures, star-schema models, and automated reporting workflows."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://amirabdelhamid77.github.io/AmirAbdelhamidStats.github.io/" />
+
+  <!-- Inline SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0F17'/%3E%3Crect x='7' y='17' width='4' height='8' rx='1' fill='%2338BDF8'/%3E%3Crect x='14' y='11' width='4' height='14' rx='1' fill='%23EAB308'/%3E%3Crect x='21' y='7' width='4' height='18' rx='1' fill='%23EAB308'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Source Sans 3 & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:wght@300;400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Anti-flash theme initialization (defaults to dark) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="assets/css/main.css?v=5" />
+</head>
 <body class="is-preload">
 
-	<div id="wrapper">
+  <!-- Minimal Top-Right Utility Controls -->
+  <div class="utility-bar">
+    <button type="button" id="quick-cv-btn" class="utility-btn" data-cv-trigger>
+      Download CV
+    </button>
+    <button
+      type="button"
+      id="theme-toggle"
+      class="utility-icon-btn"
+      aria-label="Switch to light mode"
+      aria-pressed="false"
+      title="Toggle dark / light theme"
+    >
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+  </div>
 
-		<header id="header">
-			<div class="logo">
-				<span class="icon fa-chart-bar"></span>
-			</div>
-			<div class="content">
-				<div class="inner">
-					<h1>Amir Abdelhamid</h1>
-					<p>Data Analyst | Excel • SQL • Power BI • Python<br />
-						B.Sc. Electronics & Communication Engineering</p>
-				</div>
-			</div>
-			<nav>
-				<ul>
-					<li><a href="#intro">Intro</a></li>
-					<li><a href="#work">Projects</a></li>
-					<li><a href="#about">About</a></li>
-					<li><a href="#contact">Contact</a></li>
-				</ul>
-			</nav>
-		</header>
+  <!-- Dimension Wrapper -->
+  <div id="wrapper">
 
-		<div id="main">
+    <!-- Centered Landing Header -->
+    <header id="header">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 25h22"></path>
+          <rect x="7" y="16" width="4" height="9" rx="0.8"></rect>
+          <rect x="14" y="10" width="4" height="15" rx="0.8"></rect>
+          <rect x="21" y="6" width="4" height="19" rx="0.8"></rect>
+        </svg>
+      </div>
 
-			<article id="intro">
-				<h2 class="major">Intro</h2>
-				<span class="image main"><img src="images/pic01.jpg" alt="Amir Abdelhamid" /></span>
-				<p>I am a fresh graduate and a certified Data Analyst with a B.Sc. in Electronics and Communication
-					Engineering. I specialize in transforming raw data into actionable insights using tools like
-					<strong>Excel, SQL, Power BI, and Python</strong>.
-				</p>
-				<p>With a strong foundation in problem-solving and statistical thinking, I have hands-on experience in
-					data cleaning, visualization, and dashboard development. I am fluent in English and available for
-					immediate opportunities.</p>
-				<ul class="actions">
-					<li><a href="#work" class="button primary">Check out my work</a></li>
-					<li><a href="#contact" class="button">Get in touch</a></li>
-				</ul>
-			</article>
+      <div class="content">
+        <div class="inner">
+          <h1>Amir Abdelhamid</h1>
+          <p class="tagline">Data Analyst &amp; BI Developer &middot; Power BI &middot; DAX &middot; SQL &middot; Python</p>
+        </div>
+      </div>
 
-			<article id="work">
-				<h2 class="major">Projects</h2>
-				<span class="image main"><img src="images/pic02.jpg" alt="Project Dashboard" /></span>
+      <nav aria-label="Primary sections">
+        <ul>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#cv">CV</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
 
-				<h3>🛢️ HSE Analytics Dashboard for Oil & Gas Operations</h3>
-				<p><strong>Enterprise-grade Health, Safety & Environment analytics dashboard</strong> for upstream oil &
-					gas operations, encompassing the complete data lifecycle from conceptualization to deployment.</p>
+    <!-- Main Frosted-Glass Panels -->
+    <div id="main">
 
-				<!-- Dashboard Screenshots Gallery -->
-				<h4>📸 Dashboard Views</h4>
-				<div class="box alt">
-					<div class="row gtr-uniform">
-						<div class="col-12">
-							<span class="image fit"><img src="images/hse-executive-overview.jpg"
-									alt="Executive Overview Dashboard" /></span>
-							<p style="text-align: center; font-style: italic; margin-top: -1em;">Executive Overview -
-								Real-time KPI monitoring with status alerts</p>
-						</div>
-						<div class="col-6">
-							<span class="image fit"><img src="images/hse-incident-tracking.jpg"
-									alt="Incident Tracking Dashboard" /></span>
-							<p style="text-align: center; font-style: italic; margin-top: -1em;">Incident Tracking</p>
-						</div>
-						<div class="col-6">
-							<span class="image fit"><img src="images/hse-observations-actions.jpg"
-									alt="Observations & Actions Dashboard" /></span>
-							<p style="text-align: center; font-style: italic; margin-top: -1em;">Observations & Actions
-							</p>
-						</div>
-						<div class="col-6">
-							<span class="image fit"><img src="images/hse-environmental-performance.jpg"
-									alt="Environmental Performance Dashboard" /></span>
-							<p style="text-align: center; font-style: italic; margin-top: -1em;">Environmental
-								Performance</p>
-						</div>
-						<div class="col-6">
-							<span class="image fit"><img src="images/hse-operational-excellence.jpg"
-									alt="Operational Excellence Dashboard" /></span>
-							<p style="text-align: center; font-style: italic; margin-top: -1em;">Operational Excellence
-							</p>
-						</div>
-					</div>
-				</div>
+      <!-- Experience Panel -->
+      <article id="experience">
+        <h2 class="major">Experience</h2>
 
-				<h4>📊 Data Architecture & Engineering</h4>
-				<ul>
-					<li><strong>Built from scratch:</strong> Engineered a complete synthetic dataset representing 2+
-						years of operational HSE data across 24 distinct locations</li>
-					<li><strong>Multi-dimensional data model:</strong> Created 15+ fact tables and 10+ dimension tables
-						covering safety incidents, observations, corrective actions, environmental emissions, spills,
-						production metrics, and workforce analytics</li>
-					<li><strong>Star schema design:</strong> 50+ tables including fact, dimension, and bridge tables
-						with multi-fact constellation schema</li>
-				</ul>
+        <div class="panel-stack">
+          <section class="exp-block">
+            <div class="exp-head">
+              <div>
+                <h3>BI Developer and Data Automation Specialist</h3>
+                <p class="exp-org">MUST University &mdash; Misr University for Science and Technology</p>
+              </div>
+              <div class="exp-meta">
+                <span class="exp-date">Jan 2026 &ndash; Present</span>
+                <span>6th of October, Egypt</span>
+              </div>
+            </div>
+            <ul class="clean-list">
+              <li>Collaborated with CTO, senior stakeholders, and the Steering Committee to translate business questions into analytical solutions and operational decision frameworks covering <strong>155K+ student records</strong>.</li>
+              <li>Collected, cleaned, validated, and organized student data, supporting accurate reporting and dashboard creation for university leadership.</li>
+              <li>Developed <strong>271 DAX measures</strong>, KPI calculations, and dashboard insights to support data-driven decision-making across <strong>14 colleges</strong> and multiple university departments.</li>
+              <li>Automated reports via <strong>PowerShell and Microsoft Graph API</strong>, eliminating <strong>8 hours/week</strong> of manual work and delivering on-demand compliance data to managerial departments.</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">Power BI</span>
+              <span class="tag">DAX</span>
+              <span class="tag">SQL Server</span>
+              <span class="tag">Python</span>
+              <span class="tag">PowerShell</span>
+              <span class="tag">MS Graph API</span>
+            </div>
+          </section>
 
-				<h4> Business Intelligence & KPI Development</h4>
-				<p>Implemented <strong>229+ DAX measures</strong> across critical HSE domains:</p>
-				<ul>
-					<li><strong>Safety Performance:</strong> TRIR (0.19/1M hrs - World Class), LTIFR (0.28/1M hrs), Days
-						Since LTI (863 days - Exceptional), PSIF tracking (14 critical near-misses)</li>
-					<li><strong>Operational Excellence:</strong> Production-adjusted safety scoring (95.8% efficiency),
-						HSE downtime analysis (4,392 hrs), Workforce stability index (96.02)</li>
-					<li><strong>Environmental Compliance:</strong> GHG intensity tracking, Scope 1 emissions breakdown,
-						Spill frequency (0.62/MMBO), 86.6% spill recovery rate</li>
-					<li><strong>Proactive Safety Culture:</strong> Observation quality scoring (0.72 index), 85.82%
-						proactive observations, Safety participation funnel analysis</li>
-				</ul>
+          <hr class="panel-divider" />
 
-				<h4> Technical Implementation</h4>
-				<ul>
-					<li><strong>Platform:</strong> Microsoft Power BI Desktop with star schema data modeling</li>
-					<li><strong>DAX Development:</strong> 229+ measures including time intelligence, running totals,
-						weighted averages, and complex conditional logic</li>
-					<li><strong>M/Power Query:</strong> ETL transformations for data quality, hierarchy creation, and
-						date table generation</li>
-					<li><strong>Cross-Functional Modeling:</strong> 12+ departments (Production Ops, Drilling,
-						Maintenance, Process Engineering, Safety, Environmental Compliance, etc.)</li>
-				</ul>
+          <section class="exp-block">
+            <div class="exp-head">
+              <div>
+                <h3>Data Analyst &ndash; HSE Analytics (Project-Based)</h3>
+                <p class="exp-org">Aramco &ndash; HSE Department</p>
+              </div>
+              <div class="exp-meta">
+                <span class="exp-date">Sep 2025 &ndash; Dec 2025</span>
+                <span>Saudi Arabia (Remote)</span>
+              </div>
+            </div>
+            <ul class="clean-list">
+              <li>Engaged as an independent BI consultant to design and deliver HSE reporting infrastructure for <strong>24 operational sites</strong>.</li>
+              <li>Delivered a unified HSE Power BI dashboard across operational sites, serving site managers and safety leads.</li>
+              <li>Built <strong>229+ DAX KPI measures</strong> (TRIR, LTIFR, DART) for HSE performance tracking.</li>
+              <li>Designed drill-through reports reducing time-to-insight from multi-spreadsheet manual lookup to a single click, cutting reporting preparation time.</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">Power BI</span>
+              <span class="tag">DAX</span>
+              <span class="tag">Star Schema</span>
+              <span class="tag">Excel</span>
+              <span class="tag">HSE Analytics</span>
+            </div>
+          </section>
+        </div>
 
-				<h4> Business Value</h4>
-				<ul>
-					<li>Identified 60 high-priority overdue corrective actions requiring immediate attention</li>
-					<li>Achieved world-class safety benchmarking (TRIR 0.19 vs industry standards)</li>
-					<li>Highlighted investigation efficiency gaps (avg 40 days vs 30-day target)</li>
-					<li>Comprehensive environmental tracking aligned with ISO 45001, OSHA, EPA standards</li>
-				</ul>
+        <div class="panel-nav-footer">
+          <a href="#projects" class="button primary">Explore Projects</a>
+          <a href="#cv" class="button">View Full CV</a>
+        </div>
+      </article>
 
-				<p><em> Note: All data is synthetically generated for demonstration. Location names anonymized (e.g.,
-						"Platform Alpha") for public portfolio sharing while maintaining analytical depth.</em></p>
+      <!-- Projects Panel -->
+      <article id="projects">
+        <h2 class="major">Projects</h2>
+        <p class="panel-intro">
+          Production Power BI semantic models, competition data storytelling, multi-site KPI architectures, and interactive financial analytics.
+        </p>
 
-				<hr />
+        <div id="projects-list" class="projects-list" aria-live="polite">
+          <!-- Rendered dynamically by assets/js/main.js -->
+        </div>
 
-				<h3>IBM Data Analyst Capstone</h3>
-				<p>A professional certification project covering end-to-end data analysis.</p>
-				<ul>
-					<li><strong>SQL:</strong> Wrote complex queries using joins, aggregations, and subqueries to extract
-						relevant data.</li>
-					<li><strong>Excel:</strong> Applied advanced functions (VLOOKUP, INDEX-MATCH) and pivot tables for
-						data summarization.</li>
-					<li><strong>Python:</strong> utilized Pandas for data cleaning and Matplotlib/Seaborn for
-						visualization.</li>
-				</ul>
+        <div class="panel-nav-footer">
+          <a href="#experience" class="button">Experience</a>
+          <a href="#contact" class="button primary">Get in Touch</a>
+        </div>
+      </article>
 
-				<hr />
+      <!-- Skills Panel -->
+      <article id="skills">
+        <h2 class="major">Skills</h2>
+        <p class="panel-intro">
+          End-to-end Business Intelligence capabilities spanning data engineering, semantic modeling, executive visualization, and workflow automation.
+        </p>
 
-				<h3>ADAS System Development (Graduation Project)</h3>
-				<p>Developed an automotive safety system prototype with a team of four.</p>
-				<ul>
-					<li>Collected and processed sensor data for real-time analysis.</li>
-					<li>Applied data validation and quality checks on incoming data streams.</li>
-					<li>Prepared technical documentation and presented findings in English.</li>
-				</ul>
-			</article>
+        <div class="skills-grid">
+          <section class="skill-box">
+            <h3>BI &amp; Data Modeling</h3>
+            <div class="tag-row">
+              <span class="tag tag-accent">Power BI</span>
+              <span class="tag tag-accent">DAX</span>
+              <span class="tag">Power Query (M)</span>
+              <span class="tag">Star Schema</span>
+              <span class="tag">Data Modeling</span>
+              <span class="tag">KPI Reporting</span>
+              <span class="tag">Tableau</span>
+              <span class="tag">Microsoft Excel</span>
+              <span class="tag">Data Cleaning &amp; Validation</span>
+            </div>
+          </section>
 
-			<article id="about">
-				<h2 class="major">About Me</h2>
-				<span class="image main"><img src="images/pic03.jpg" alt="" /></span>
+          <section class="skill-box">
+            <h3>Databases &amp; Querying</h3>
+            <div class="tag-row">
+              <span class="tag tag-accent">SQL</span>
+              <span class="tag">SQL Server</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">BigQuery</span>
+              <span class="tag">ETL / ELT</span>
+              <span class="tag">Data Warehousing</span>
+              <span class="tag">Exploratory Data Analysis</span>
+            </div>
+          </section>
 
-				<h3>Core Technical Skills</h3>
-				<ul>
-					<li><strong>Data Visualization:</strong> Power BI (DAX, Modeling), Tableau (Basic)</li>
-					<li><strong>Database Management:</strong> SQL (Joins, Aggregations, Data Extraction)</li>
-					<li><strong>Analysis & Scripting:</strong> Python (Pandas, NumPy), Excel (Advanced Functions, Power
-						Query)</li>
-					<li><strong>Soft Skills:</strong> Problem-Solving, Technical Documentation, Team Collaboration</li>
-				</ul>
+          <section class="skill-box">
+            <h3>Automation &amp; Cloud</h3>
+            <div class="tag-row">
+              <span class="tag tag-accent">Microsoft Fabric</span>
+              <span class="tag">PowerShell</span>
+              <span class="tag">Microsoft Graph API</span>
+              <span class="tag">Power Automate</span>
+              <span class="tag">Microsoft 365</span>
+            </div>
+          </section>
 
-				<h3>Education & Certifications</h3>
-				<div class="table-wrapper">
-					<table>
-						<tbody>
-							<tr>
-								<td><strong>IBM Data Analyst Professional Certificate</strong></td>
-								<td>Coursera (2025)</td>
-							</tr>
-							<tr>
-								<td><strong>B.Sc. Electronics & Communication Engineering</strong></td>
-								<td>Sohag University</td>
-							</tr>
-							<tr>
-								<td><strong>IMT AVR Diploma</strong></td>
-								<td>IMT School (2023)</td>
-							</tr>
-						</tbody>
-					</table>
-				</div>
-			</article>
+          <section class="skill-box">
+            <h3>Scripting &amp; Business Analysis</h3>
+            <div class="tag-row">
+              <span class="tag tag-accent">Python</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">NumPy</span>
+              <span class="tag">Matplotlib</span>
+              <span class="tag">Git</span>
+              <span class="tag">Requirements Gathering</span>
+              <span class="tag">Stakeholder Communication</span>
+              <span class="tag">KPI Definition</span>
+            </div>
+          </section>
+        </div>
 
-			<article id="contact">
-				<h2 class="major">Contact</h2>
-				<p>I am currently available for immediate hiring (Exempted from Military Service). Feel free to reach
-					out via email or LinkedIn.</p>
+        <div class="panel-nav-footer">
+          <a href="#cv" class="button primary">View CV</a>
+          <a href="#projects" class="button">Projects</a>
+        </div>
+      </article>
 
-				<ul class="icons">
-					<li><a href="https://linkedin.com/in/amir-abdelhamid-55093a19a"
-							class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
-					<li><a href="https://github.com/AmirAbdelhamid77" class="icon brands fa-github"><span
-								class="label">GitHub</span></a></li>
-					<li><a href="mailto:amirabdalhamid227@gmail.com" class="icon fa-envelope"><span
-								class="label">Email</span></a></li>
-				</ul>
+      <!-- Curriculum Vitae Panel -->
+      <article id="cv">
+        <h2 class="major">Curriculum Vitae</h2>
 
-				<form method="post" action="#">
-					<div class="fields">
-						<div class="field half">
-							<label for="name">Name</label>
-							<input type="text" name="name" id="name" />
-						</div>
-						<div class="field half">
-							<label for="email">Email</label>
-							<input type="text" name="email" id="email" />
-						</div>
-						<div class="field">
-							<label for="message">Message</label>
-							<textarea name="message" id="message" rows="4"></textarea>
-						</div>
-					</div>
-					<ul class="actions">
-						<li><input type="submit" value="Send Message" class="primary" /></li>
-						<li><input type="reset" value="Reset" /></li>
-					</ul>
-				</form>
-			</article>
+        <div class="cv-top-bar">
+          <div>
+            <h3 class="cv-name">Amir Abdelhamid Mohamed</h3>
+            <p class="cv-subtitle">Data Analyst | BI Developer</p>
+            <p class="cv-meta-line">6th of October City, Giza, Egypt &middot; +20 100 270 9694 &middot; amirabdelhamid227@gmail.com</p>
+          </div>
+          <button type="button" class="button primary" data-cv-trigger>
+            Save / Print CV (PDF)
+          </button>
+        </div>
 
-		</div>
+        <hr class="panel-divider" />
 
-		<footer id="footer">
-			<p class="copyright">&copy; Amir Abdelhamid
-		</footer>
+        <section class="cv-section">
+          <h4>Professional Summary</h4>
+          <p>
+            Data Analyst and BI Developer with hands-on experience in SQL, data cleaning and validation, dashboard development, and data modeling. Builds reports and KPI dashboards in Power BI and works with stakeholders to turn business questions into clear analysis. Also uses Python, BigQuery, and Excel for analysis, and has worked with star-schema models and ETL/ELT concepts.
+          </p>
+        </section>
 
-	</div>
+        <section class="cv-section">
+          <h4>Experience Highlights</h4>
+          <ul class="clean-list">
+            <li><strong>MUST University</strong> &mdash; BI Developer &amp; Data Automation Specialist (Jan 2026 &ndash; Present): 155K+ student records, 271 DAX measures across 14 colleges, PowerShell &amp; MS Graph API automation saving 8 hrs/week.</li>
+            <li><strong>Aramco &ndash; HSE Department</strong> &mdash; Data Analyst, HSE Analytics (Sep 2025 &ndash; Dec 2025): Unified Power BI reporting across 24 operational sites with 229+ DAX KPIs (TRIR, LTIFR, DART) and 1-click drill-through.</li>
+          </ul>
+        </section>
 
-	<div id="bg"></div>
+        <section class="cv-section">
+          <h4>Certifications</h4>
+          <div class="cv-entries">
+            <div class="cv-entry">
+              <div class="cv-entry-head">
+                <strong>Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)</strong>
+                <span class="status-pill status-progress">In Progress</span>
+              </div>
+              <p>Focus areas: Microsoft Fabric, lakehouse and warehouse analytics, semantic models, and DAX.</p>
+            </div>
+            <div class="cv-entry">
+              <div class="cv-entry-head">
+                <strong>Associate Data Analyst in SQL &ndash; DataCamp</strong>
+                <span class="status-pill">Completed 2026</span>
+              </div>
+              <p>Career track covering SQL, joins, subqueries, window functions, data manipulation, statistics, EDA, and data-driven decision making.</p>
+            </div>
+            <div class="cv-entry">
+              <div class="cv-entry-head">
+                <strong>Microsoft Power BI Data Analyst Professional Certificate (Coursera)</strong>
+                <span class="status-pill">Completed 2025</span>
+              </div>
+              <p>8-course Microsoft program: data preparation, star-schema modeling, DAX, visualization, and deploying Power BI assets, with a capstone project.</p>
+            </div>
+          </div>
+        </section>
 
-	<script src="assets/js/jquery.min.js"></script>
-	<script src="assets/js/browser.min.js"></script>
-	<script src="assets/js/breakpoints.min.js"></script>
-	<script src="assets/js/util.js"></script>
-	<script src="assets/js/main.js"></script>
+        <section class="cv-section cv-two-col">
+          <div>
+            <h4>Education</h4>
+            <p><strong>B.Sc. in Electronics and Communication Engineering</strong></p>
+            <p>Sohag University &ndash; Sohag, Egypt &middot; Graduated 2025</p>
+          </div>
+          <div>
+            <h4>Languages</h4>
+            <p>Arabic (Native)</p>
+            <p>English (Professional Working Proficiency)</p>
+          </div>
+        </section>
+      </article>
 
+      <!-- Contact Panel -->
+      <article id="contact">
+        <h2 class="major">Contact</h2>
+        <p class="panel-intro">
+          Open to BI Developer, Power BI Specialist, and Data Analyst opportunities or consulting engagements.
+        </p>
+
+        <div class="contact-strip">
+          <div class="contact-item">
+            <span class="contact-label">Email</span>
+            <span class="contact-value">amirabdelhamid227@gmail.com</span>
+            <div class="contact-btns">
+              <button type="button" id="copy-email-btn" class="button small">Copy Email</button>
+              <a href="mailto:amirabdelhamid227@gmail.com" class="button small">Send Mail</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Phone &amp; Profiles</span>
+            <span class="contact-value">+20 100 270 9694</span>
+            <div class="contact-btns">
+              <a href="https://linkedin.com/in/amir-abdelhamid-55093a19a" target="_blank" rel="noopener noreferrer" class="button small">LinkedIn</a>
+              <a href="https://github.com/AmirAbdelhamid77" target="_blank" rel="noopener noreferrer" class="button small">GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="fields">
+            <div class="field half">
+              <label for="contact-name">Name</label>
+              <input type="text" name="name" id="contact-name" placeholder="Your name" required />
+            </div>
+            <div class="field half">
+              <label for="contact-email">Email</label>
+              <input type="email" name="email" id="contact-email" placeholder="name@company.com" required />
+            </div>
+            <div class="field">
+              <label for="contact-message">Message</label>
+              <textarea name="message" id="contact-message" rows="4" placeholder="Tell me about your data goals or role..." required></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="button primary">Send Message</button>
+            <button type="reset" class="button">Reset</button>
+            <span id="form-feedback" class="form-feedback" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </article>
+
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+      <p class="copyright">&copy; 2026 Amir Abdelhamid Mohamed</p>
+    </footer>
+
+  </div>
+
+  <!-- Atmospheric Depth Background -->
+  <div id="bg" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="assets/js/main.js?v=5"></script>
 </body>
-
 </html>
