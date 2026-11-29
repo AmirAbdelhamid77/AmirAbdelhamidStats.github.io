@@ -13,124 +13,10 @@
    * 2. To swap a Power BI placeholder for a real screenshot, set `image: 'images/file.png'`
    *    on the project object below and optionally add `liveUrl` / `githubUrl`.
    */
-  var CV_PDF_URL = '';
+  var CV_PDF_URL = 'assets/Amir_Abdelhamid_CV.pdf';
   var EMAIL_ADDRESS = 'amirabdelhamid227@gmail.com';
 
   var PROJECTS = [
-    {
-      id: 'pebble-pine-next-key',
-      category: 'power-bi',
-      domain: 'Microsoft Power BI DataViz Competition',
-      period: '2026 · Pillow & Key Challenge',
-      title: 'Pebble & Pine: The Next Key',
-      summary:
-        'A two-page decision-support report ("Diagnose" → "Decide") built so leadership can isolate seasonal margin pressure across resort groups and booking channels, then test investment scenarios to see the impact of their decisions before committing capital.',
-      metrics: [
-        { value: 'Diagnose → Decide', label: 'Decision Flow' },
-        { value: 'Scenario', label: 'Impact Modeling' },
-        { value: 'Cohort', label: 'Calendar Matrix' },
-        { value: 'Provenance', label: 'Fact / Estimate Tags' }
-      ],
-      tags: ['Power BI', 'DAX', 'Data Storytelling', 'Scenario Modeling', 'Custom UX'],
-      badge: 'Power BI Competition · Animated Tour',
-      schematic: 'executive',
-      image: 'images/pebble-pine-tour.gif',
-      liveUrl: '',
-      githubUrl: '',
-      details: {
-        heading: 'Decision-First Architecture & Analytical Transparency',
-        intro: [
-          'Designed as an editorial Power BI experience rather than a static scorecard—moving stakeholders from root-cause diagnosis to evaluating the best capital-allocation scenarios.'
-        ],
-        sections: [
-          {
-            title: '1. Two-Stage Decision Flow (Diagnose → Decide)',
-            bullets: [
-              '<strong>Separate diagnosis from action:</strong> Page 1 isolates where profit eroded across seasonal resort cohorts and booking channels; Page 2 lets stakeholders compare strategic bets and see the projected impact of their decisions under different scenarios.',
-              '<strong>Interactive cohort focus:</strong> Selecting a resort group dynamically updates the narrative explanations, cost-vs.-revenue comparisons, and channel attribution while keeping all three seasonal calendars aligned on one shared scale.'
-            ]
-          },
-          {
-            title: '2. Custom Power BI Visual & UX Engineering',
-            bullets: [
-              '<strong>Bespoke storytelling tables:</strong> Engineered dedicated bridge, focus, panel-mode, and narrative-row tables inside the semantic model so text, visual highlights, and KPI cards respond together.',
-              '<strong>Calendar &amp; occupancy cues:</strong> Paired small-multiple monthly calendars with shaded peak-occupancy windows so seasonal patterns stand out without clutter.'
-            ]
-          },
-          {
-            title: '3. Methodological Transparency & Auditability',
-            bullets: [
-              '<strong>Explicit provenance tags:</strong> Every figure carries a clear tag separating recorded workbook facts, stated estimates, and modeling assumptions.',
-              '<strong>Built-in methodology toggle:</strong> A dedicated <em>"How is this measured?"</em> view documents formulas, scope boundaries, and limits right inside the report.'
-            ]
-          }
-        ]
-      }
-    },
-    {
-      id: 'egx-wealth-study',
-      category: 'case-study',
-      domain: 'Interactive Financial Case Study',
-      period: 'Egypt · 2016–2025',
-      title: 'Egyptians Investment Alternatives - Case Study',
-      summary:
-        'An interactive data-journalism study that invites readers to sketch their own expectation first, then reveals how the same equity market tells a different story depending on the purchasing-power ruler and entry date.',
-      metrics: [
-        { value: 'Data Journalism', label: 'Draw-It-First UX' },
-        { value: 'Five Rulers', label: 'EGP · Real · USD · Gold' },
-        { value: '4-Layer QA', label: 'Data & Logic Gates' },
-        { value: 'Live Sandbox', label: 'URL-Synced Controls' }
-      ],
-      tags: ['SQL Warehouse', 'Python', 'Data Journalism', 'Interactive SVG/Canvas', 'QA Validation'],
-      badge: 'Live Interactive Preview · Scroll Inside',
-      schematic: 'executive',
-      image: 'images/egx-wealth-study-preview.png',
-      embedUrl: 'https://amirabdelhamid77.github.io/egx-wealth-study/',
-      liveUrl: 'https://amirabdelhamid77.github.io/egx-wealth-study/',
-      liveLabel: 'Open Live Case Study ↗',
-      githubUrl: '',
-      details: {
-        heading: 'How We Kept the Data Honest: Quality Gates & Verification',
-        intro: [
-          'Financial data from emerging markets is notoriously messy—vendor feeds routinely miss stock splits, insert placeholder prices on holidays, or drift away from local market reality. Because this case study measures a decade of Egyptian purchasing power, even a single unnoticed data error could distort the entire story.',
-          'To make sure every chart and headline can be trusted, the study follows a strict, four-layer quality assurance system:'
-        ],
-        sections: [
-          {
-            title: '1. Automated Data Quality Gates (Before Any Analysis Begins)',
-            lead: 'Every dataset must pass 15 automated checks before it is allowed into the final analysis, split into three clear tiers:',
-            bullets: [
-              '<strong>Hard Stops (Blockers):</strong> If the data has missing or negative prices, duplicate entries, broken dates, or incomplete event windows, the pipeline halts immediately. No broken numbers are allowed downstream.',
-              '<strong>Investigate-Before-Trusting (Warnings):</strong> Unusual market behavior—such as a stock jumping more than 20–25% in a single day or sitting frozen for over 10 trading sessions—is flagged for manual review rather than silently accepted or quietly deleted.',
-              '<strong>Noise Filtering:</strong> Fake placeholder rows created by data vendors on local holidays (zero trading volume) are automatically filtered out so they never dilute real returns.'
-            ]
-          },
-          {
-            title: '2. Real-World Cross-Checks (Beyond Internal Math)',
-            lead: 'Passing a math check only proves a formula worked—not that the underlying data reflects reality. Before release, key metrics were validated against independent, dated outside sources:',
-            bullets: [
-              '<strong>Local Market Reality Check:</strong> Our calculated gold purchasing-power ruler was verified against 13 dated local Egyptian 21k gold quotes across major market turning points.',
-              '<strong>Catching Vendor Errors:</strong> Cross-checking Cairo stock prices against London trading receipts caught a hidden vendor mistake (an unadjusted 2025 bonus-share issue) that had created an artificial ~10% gap—allowing us to correct it before publication.'
-            ]
-          },
-          {
-            title: '3. Immutable Raw Data & Continuous Re-Verification',
-            bullets: [
-              '<strong>Raw sources are never overwritten:</strong> Original vendor snapshots stay frozen. Any verified correction (such as a documented stock split or corporate action) is applied in a separate, transparent layer with a dated source trail.',
-              '<strong>End-to-end automated testing:</strong> Every time the data or interactive visuals are updated, an automated test suite (160+ checks, plus automated checks on the live web pages) confirms that every number shown to the reader still matches the underlying database down to the decimal.'
-            ]
-          },
-          {
-            title: '4. Independent "Fresh-Eyes" Review & Honest Boundaries',
-            bullets: [
-              '<strong>Blind review against a written standard:</strong> Major conclusions and methodology updates go through an independent review that checks only the claims and raw evidence—ensuring every result names its exact group of stocks, avoids hindsight bias (such as only looking at surviving companies), and separates what happened from why it happened.',
-              '<strong>Clear disclosure of limits:</strong> Where data is missing, imputed, or influenced by overlapping real-world events, it is labeled openly rather than smoothed over.',
-              '<strong>Human sign-off:</strong> Automated checks confirm consistency, never permission to publish—every scope change, data correction, and public release requires explicit review and approval.'
-            ]
-          }
-        ]
-      }
-    },
     {
       id: 'must-analytics',
       category: 'power-bi',
@@ -203,6 +89,56 @@
       }
     },
     {
+      id: 'pebble-pine-next-key',
+      category: 'power-bi',
+      domain: 'Microsoft Power BI DataViz Competition',
+      period: '2026 · Pillow & Key Challenge',
+      title: 'Pebble & Pine: The Next Key',
+      summary:
+        'A two-page decision-support report ("Diagnose" → "Decide") built so leadership can isolate seasonal margin pressure across resort groups and booking channels, then test investment scenarios to see the impact of their decisions before committing capital.',
+      metrics: [
+        { value: 'Diagnose → Decide', label: 'Decision Flow' },
+        { value: 'Scenario', label: 'Impact Modeling' },
+        { value: 'Cohort', label: 'Calendar Matrix' },
+        { value: 'Provenance', label: 'Fact / Estimate Tags' }
+      ],
+      tags: ['Power BI', 'DAX', 'Data Storytelling', 'Scenario Modeling', 'Custom UX'],
+      badge: 'Power BI Competition · Animated Tour',
+      schematic: 'executive',
+      image: 'images/pebble-pine-tour.gif',
+      liveUrl: '',
+      githubUrl: '',
+      details: {
+        heading: 'Decision-First Architecture & Analytical Transparency',
+        intro: [
+          'Designed as an editorial Power BI experience rather than a static scorecard—moving stakeholders from root-cause diagnosis to evaluating the best capital-allocation scenarios.'
+        ],
+        sections: [
+          {
+            title: '1. Two-Stage Decision Flow (Diagnose → Decide)',
+            bullets: [
+              '<strong>Separate diagnosis from action:</strong> Page 1 isolates where profit eroded across seasonal resort cohorts and booking channels; Page 2 lets stakeholders compare strategic bets and see the projected impact of their decisions under different scenarios.',
+              '<strong>Interactive cohort focus:</strong> Selecting a resort group dynamically updates the narrative explanations, cost-vs.-revenue comparisons, and channel attribution while keeping all three seasonal calendars aligned on one shared scale.'
+            ]
+          },
+          {
+            title: '2. Custom Power BI Visual & UX Engineering',
+            bullets: [
+              '<strong>Bespoke storytelling tables:</strong> Engineered dedicated bridge, focus, panel-mode, and narrative-row tables inside the semantic model so text, visual highlights, and KPI cards respond together.',
+              '<strong>Calendar &amp; occupancy cues:</strong> Paired small-multiple monthly calendars with shaded peak-occupancy windows so seasonal patterns stand out without clutter.'
+            ]
+          },
+          {
+            title: '3. Methodological Transparency & Auditability',
+            bullets: [
+              '<strong>Explicit provenance tags:</strong> Every figure carries a clear tag separating recorded workbook facts, stated estimates, and modeling assumptions.',
+              '<strong>Built-in methodology toggle:</strong> A dedicated <em>"How is this measured?"</em> view documents formulas, scope boundaries, and limits right inside the report.'
+            ]
+          }
+        ]
+      }
+    },
+    {
       id: 'aramco-hse',
       category: 'power-bi',
       domain: 'HSE & Industrial Safety BI',
@@ -244,6 +180,71 @@
             title: '3. Standardized Metric Definitions &amp; Validation',
             bullets: [
               '<strong>Comparable across every site:</strong> Unified KPI definitions for incident rates, observation quality, and departmental engagement eliminate manual spreadsheet reconciliation errors.'
+            ]
+          }
+        ]
+      }
+    },
+    {
+      id: 'egx-wealth-study',
+      category: 'case-study',
+      isEditorial: true,
+      domain: 'Data Journalism · Interactive Essay',
+      period: 'Egypt · 2016–2025',
+      title: 'Egyptians Investment Alternatives - Case Study',
+      summary:
+        'An interactive data-journalism study that invites readers to sketch their own expectation first, then reveals how the same equity market tells a different story depending on the purchasing-power ruler and entry date.',
+      metrics: [
+        { value: 'Data Journalism', label: 'Draw-It-First UX' },
+        { value: 'Five Rulers', label: 'EGP · Real · USD · Gold' },
+        { value: '4-Layer QA', label: 'Data & Logic Gates' },
+        { value: 'Live Sandbox', label: 'URL-Synced Controls' }
+      ],
+      tags: ['SQL Warehouse', 'Python', 'Data Journalism', 'Interactive SVG/Canvas', 'QA Validation'],
+      badge: 'Interactive Publication · Scroll to Read',
+      schematic: 'executive',
+      image: 'images/egx-wealth-study-preview.png',
+      embedUrl: 'https://amirabdelhamid77.github.io/egx-wealth-study/',
+      liveUrl: 'https://amirabdelhamid77.github.io/egx-wealth-study/',
+      liveLabel: 'Open Live Case Study ↗',
+      githubUrl: '',
+      details: {
+        heading: 'How We Kept the Data Honest: Quality Gates & Verification',
+        intro: [
+          'Financial data from emerging markets is notoriously messy—vendor feeds routinely miss stock splits, insert placeholder prices on holidays, or drift away from local market reality. Because this case study measures a decade of Egyptian purchasing power, even a single unnoticed data error could distort the entire story.',
+          'To make sure every chart and headline can be trusted, the study follows a strict, four-layer quality assurance system:'
+        ],
+        sections: [
+          {
+            title: '1. Automated Data Quality Gates (Before Any Analysis Begins)',
+            lead: 'Every dataset must pass 15 automated checks before it is allowed into the final analysis, split into three clear tiers:',
+            bullets: [
+              '<strong>Hard Stops (Blockers):</strong> If the data has missing or negative prices, duplicate entries, broken dates, or incomplete event windows, the pipeline halts immediately. No broken numbers are allowed downstream.',
+              '<strong>Investigate-Before-Trusting (Warnings):</strong> Unusual market behavior—such as a stock jumping more than 20–25% in a single day or sitting frozen for over 10 trading sessions—is flagged for manual review rather than silently accepted or quietly deleted.',
+              '<strong>Noise Filtering:</strong> Fake placeholder rows created by data vendors on local holidays (zero trading volume) are automatically filtered out so they never dilute real returns.'
+            ]
+          },
+          {
+            title: '2. Real-World Cross-Checks (Beyond Internal Math)',
+            lead: 'Passing a math check only proves a formula worked—not that the underlying data reflects reality. Before release, key metrics were validated against independent, dated outside sources:',
+            bullets: [
+              '<strong>Local Market Reality Check:</strong> Our calculated gold purchasing-power ruler was verified against 13 dated local Egyptian 21k gold quotes across major market turning points.',
+              '<strong>Catching Vendor Errors:</strong> Cross-checking Cairo stock prices against London trading receipts caught a hidden vendor mistake (an unadjusted 2025 bonus-share issue) that had created an artificial ~10% gap—allowing us to correct it before publication.'
+            ]
+          },
+          {
+            title: '3. Immutable Raw Data & Continuous Re-Verification',
+            bullets: [
+              '<strong>Raw sources are never overwritten:</strong> Original vendor snapshots stay frozen. Any verified correction (such as a documented stock split or corporate action) is applied in a separate, transparent layer with a dated source trail.',
+              '<strong>End-to-end automated testing:</strong> Every time the data or interactive visuals are updated, an automated test suite (160+ checks, plus automated checks on the live web pages) confirms that every number shown to the reader still matches the underlying database down to the decimal.'
+            ]
+          },
+          {
+            title: '4. Independent "Fresh-Eyes" Review & Honest Boundaries',
+            bullets: [
+              '<strong>Blind review against a written standard:</strong> Major conclusions and methodology updates go through an independent review that checks only the claims and raw evidence—ensuring every result names its exact group of stocks, avoids hindsight bias (such as only looking at surviving companies), and separates what happened from why it happened.',
+              '<strong>Clear disclosure of limits:</strong> Where data is missing, imputed, or influenced by overlapping real-world events, it is labeled openly rather than smoothed over.',
+              '<strong>Human sign-off:</strong> Automated checks confirm consistency, never permission to publish—every scope change, data correction, and public release requires explicit review and approval.'
             ]
           }
         ]
@@ -736,9 +737,15 @@
             '</div>'
           : '';
 
+        var editorialDivider = project.isEditorial
+          ? '<div class="editorial-divider" aria-hidden="true"><span>Data Journalism &amp; Interactive Essay</span></div>'
+          : '';
+
         return (
+          editorialDivider +
           '<section class="project-item' +
           (project.isUpcoming ? ' is-upcoming' : '') +
+          (project.isEditorial ? ' is-editorial' : '') +
           '">' +
           previewBlock +
           '<div class="project-content">' +
